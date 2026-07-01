@@ -9,7 +9,7 @@
   "Returns remaining length and pos of variable header"
   [data]
   ;;Determine if the top bit is set. If yes, there is more.
-  ;;TODO Err if multipler > 128*128*128
+  ;;TODO Err if multiplier > 128*128*128
   (let [bytes (vec data)]
     (loop [index 1
            multiplier 1
@@ -54,7 +54,7 @@
 (defn publish-codec
   "Returns a codec to parse PUBLISH message given the remaining length.
   It is not ideal to compile a new frame for every request, but gloss
-  doesnt support it at the moment. TODO: Can we write a custom header?
+  does not support it at the moment. TODO: Can we write a custom header?
   This codec is specific to QOS-0. It will blow up if QOS1/2 is requested."
   [rem-len pkt-id?]
   (->>

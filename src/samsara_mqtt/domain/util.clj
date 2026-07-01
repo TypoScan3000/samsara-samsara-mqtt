@@ -9,7 +9,7 @@
     (bit-shift-right b 4)))
 
 (defn to-byte-array
-  "Converts a sequence a byte-array"
+  "Converts a sequence to a byte-array"
   [s]
   (byte-array (map byte s)))
 

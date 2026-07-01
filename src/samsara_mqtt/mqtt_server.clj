@@ -18,7 +18,7 @@
 (defn start
   "Start the MQTT server"
   [port callback]
-  (log/info "Samsra MQTT listener started on port:" port)
+  (log/info "Samsara MQTT listener started on port:" port)
   (->> {:port port}
        (tcp/start-server (tcp-handler callback))))
 
